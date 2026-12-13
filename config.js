@@ -12,7 +12,7 @@ window.SITE = {
   // updatedAt opsional, contoh: "2026-12-14T20:00:00+07:00". Kosongkan kalau tidak mau tampilkan "Diperbarui ...".
   world: {
     label: "Dunia Saat Ini",
-    name: "UNFACE",
+    name: "UNCILA",
     updatedAt: "",
   },
 
