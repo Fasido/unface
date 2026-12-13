@@ -52,6 +52,38 @@ body{
 .w-live::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #ffffffaa}100%{box-shadow:0 0 0 10px #fff0}}
 
+/* NUANSA BLOK-PIXEL (orisinal) */
+.pixel-rule{height:8px;margin:6px 0 34px;opacity:.85;image-rendering:pixelated;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 16px,var(--accent2) 16px 32px,var(--accent3) 32px 48px);
+  -webkit-mask:linear-gradient(90deg,#000 0 50%,transparent 50%) 0 0/16px 100%;mask:linear-gradient(90deg,#000 0 50%,transparent 50%) 0 0/16px 100%}
+.bio{position:relative;margin-top:68px;padding-top:22px}
+.mascot{position:absolute;right:10px;top:-52px;width:84px;height:auto;pointer-events:none;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.world,.link,.bio,.sched li{box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.pxp{position:fixed;z-index:50;width:8px;height:8px;pointer-events:none;image-rendering:pixelated}
+
+/* RATE BGL + RESELLER */
+.rate{margin:0 0 20px;padding:16px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.07);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.rate h2{font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.6;margin-bottom:12px;color:var(--accent3)}
+.rate-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rate-box{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:14px;text-align:center;border:1px solid var(--line)}
+.rate-box.buy{background:linear-gradient(160deg,color-mix(in srgb,var(--accent2) 22%,transparent),rgba(255,255,255,.04))}
+.rate-box.sell{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 24%,transparent),rgba(255,255,255,.04))}
+.rb-label{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+.rb-price{font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-weight:800;font-size:clamp(17px,5.4vw,22px);white-space:nowrap}
+.rb-note{font-size:11.5px;color:var(--muted);line-height:1.3}
+.rate-foot{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+.chat-title{margin:16px 0 10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chat-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chat{display:flex;align-items:center;gap:8px;min-height:60px;padding:9px;border-radius:14px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.07);transition:border-color .15s,transform .15s}
+.chat:active{transform:scale(.98);border-color:var(--accent3)}
+.chat img{flex:none;width:38px;height:38px;border-radius:12px;object-fit:cover;object-position:center top}
+.chat div{min-width:0}
+.chat b{display:block;font-size:14px;line-height:1.2;white-space:nowrap}
+.chat span{display:block;font-size:11.5px;color:var(--accent3)}
+@media (max-width:380px){.chat-row{grid-template-columns:minmax(0,1fr)}}
+
 /* LINKS */
 .links{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:28px}
 .link{min-width:0}

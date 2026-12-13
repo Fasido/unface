@@ -12,20 +12,39 @@ window.SITE = {
   // updatedAt opsional, contoh: "2026-12-14T20:00:00+07:00". Kosongkan kalau tidak mau tampilkan "Diperbarui ...".
   world: {
     label: "Dunia Saat Ini",
-    name: "UNCILA",
+    name: "UNFACE",
     updatedAt: "",
   },
+
+  // Ornamen melayang di latar. Selain ornamen pixel bawaan, kamu bisa tambah gambar sendiri:
+  // taruh file di folder web lalu tulis namanya di sini, contoh: ["wl.png", "dl.png"]
+  ornaments: [],
+
+  // Rate BGL. Edit harga di sini lalu Commit. Kosongkan price kalau mau disembunyikan.
+  rate: {
+    title: "Rate BGL",
+    buy:  { label: "BUY BGL",  price: "RP Murah", note: "Kami beli dari kamu" },
+    sell: { label: "SELL BGL", price: "Rp Murah", note: "Kamu beli dari kami" },
+    updated: "", // opsional, contoh: "Diperbarui 14 Des 2026"
+    footnote: "Rate bisa berubah sewaktu-waktu. Chat reseller untuk konfirmasi.",
+  },
+
+  // Reseller (tombol chat WhatsApp). wa = nomor format internasional tanpa + atau 0 di depan, contoh 6281234567890
+  resellers: [
+    { name: "Arief",  wa: "6281214884602", photo: "arif.webp",   text: "Halo Arief, mau tanya rate BGL" },
+    { name: "Andrew", wa: "6282211692223", photo: "andrew.webp", text: "Halo Andrew, mau tanya rate BGL" },
+  ],
 
   // Bio streamer (bagian "Tentang"). Edit teks sesukamu.
   bio: {
     title: "Tentang Unface",
     text: [
-      "Unface adalah channel streamer Growtopia yang dikelola dua mahasiswa Universitas Brawijaya. Kami live untuk seru-seruan, berbagi momen main Growtopia, dan membangun komunitas yang hangat bernama Unface La Familia.",
+      "Unface adalah channel streamer Growtopia yang dikelola oleh Arief Wicaksono dan Andrew Jeremy Gultom. Kami live untuk seru-seruan, berbagi momen main Growtopia, dan membangun komunitas yang hangat bernama Unface La Familia.",
       "Siapa pun yang suka Growtopia boleh gabung, dari pemain baru sampai yang sudah lama. Mampir ke live atau masuk grup WhatsApp ya!",
     ],
     members: [
-      { name: "Arief Wicaksono", role: "Mahasiswa Universitas Brawijaya", photo: "arif.webp" },
-      { name: "Andrew Jeremy Gultom", role: "Mahasiswa Universitas Brawijaya", photo: "andrew.webp" },
+      { name: "Arief Wicaksono", role: "", photo: "arif.webp" },
+      { name: "Andrew Jeremy Gultom", role: "", photo: "andrew.webp" },
     ],
   },
 
@@ -69,5 +88,5 @@ window.SITE = {
   ],
   liveUrl: "https://www.tiktok.com/@unfacemaingame/live", // tombol "Tonton" saat LIVE
 
-  footer: "Dibuat dengan ♥ untuk Unface La Familia • Bukan situs resmi Growtopia",
+  footer: "Dibuat oleh Ido untuk Unface La Familia ",
 };

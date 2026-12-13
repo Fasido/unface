@@ -38,6 +38,26 @@
     )
     .join("");
 
+  // ---------- rate BGL + reseller ----------
+  if (S.rate) {
+    const R = S.rate;
+    $("rateTitle").textContent = R.title || "Rate BGL";
+    [["buy", R.buy], ["sell", R.sell]].forEach(([k, v]) => {
+      if (!v) return;
+      $(k + "Label").textContent = v.label;
+      $(k + "Price").textContent = v.price;
+      $(k + "Note").textContent = v.note || "";
+    });
+    const foot = [R.updated, R.footnote].filter(Boolean).join(" • ");
+    if (foot) { $("rateFoot").textContent = foot; $("rateFoot").hidden = false; }
+    $("chatRow").innerHTML = (S.resellers || [])
+      .map((r) => `<a class="chat" href="https://wa.me/${r.wa}?text=${encodeURIComponent(r.text || "")}" target="_blank" rel="noopener">
+        ${r.photo ? `<img src="${r.photo}" alt="${r.name}" loading="lazy" />` : ""}
+        <div><b>Chat ${r.name}</b><span>WhatsApp</span></div></a>`)
+      .join("");
+    $("rate").hidden = false;
+  }
+
   // ---------- dunia saat ini ----------
   const W = S.world || {};
   $("worldLabel").textContent = W.label || "Dunia Saat Ini";
@@ -89,7 +109,7 @@
       .map(
         (m) => `<div class="member">
           <div class="m-av">${m.photo ? `<img src="${m.photo}" alt="${m.name}" />` : initials(m.name)}</div>
-          <b>${m.name}</b><span>${m.role}</span></div>`
+          <b>${m.name}</b>${m.role ? `<span>${m.role}</span>` : ""}</div>`
       )
       .join("");
   } else {
@@ -148,43 +168,99 @@
   tick();
   setInterval(tick, 15000);
 
-  // ---------- background: blok pixel melayang ----------
+  // ---------- efek tap: serpihan blok pixel ----------
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const pal = [S.colors.accent, S.colors.accent2, S.colors.accent3];
+    addEventListener("pointerdown", (e) => {
+      for (let i = 0; i < 7; i++) {
+        const el = document.createElement("i");
+        el.className = "pxp";
+        el.style.left = e.clientX - 4 + "px";
+        el.style.top = e.clientY - 4 + "px";
+        el.style.background = pal[i % 3];
+        document.body.appendChild(el);
+        const a = (Math.PI * 2 * i) / 7 + Math.random() * 0.6, d = 26 + Math.random() * 30;
+        el.animate(
+          [
+            { transform: "translate(0,0) scale(1)", opacity: 1 },
+            { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 18}px) scale(.3)`, opacity: 0 },
+          ],
+          { duration: 520, easing: "cubic-bezier(.2,.7,.3,1)" }
+        ).onfinish = () => el.remove();
+      }
+    }, { passive: true });
+  }
+
+  // ---------- background: ornamen pixel melayang ----------
   const cv = $("bg");
   if (cv && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const ctx = cv.getContext("2d");
-    let W, H, blocks = [];
     const cols = [S.colors.accent, S.colors.accent2, S.colors.accent3];
+    // sprite 8x8 orisinal. 1 = warna utama, 2 = kilap putih
+    const SPR = {
+      heart: ["01100110", "12211111", "12111111", "11111111", "01111110", "00111100", "00011000", "00000000"],
+      star: ["00011000", "00011000", "11111111", "01121110", "00111100", "00111100", "01100110", "01000010"],
+      gem: ["00000000", "00111100", "01211110", "11111111", "01111110", "00111100", "00011000", "00000000"],
+      coin: ["00111100", "01221110", "12111111", "12111111", "11111111", "11111111", "01111110", "00111100"],
+    };
+    const mix = (hex, t, to) => {
+      const n = parseInt(hex.slice(1), 16), m = (a) => Math.round(a + (to - a) * t);
+      return `rgb(${m(n >> 16)},${m((n >> 8) & 255)},${m(n & 255)})`;
+    };
+    const makeSprite = (rows, color, px) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 8 * px;
+      const g = c.getContext("2d");
+      rows.forEach((row, y) => [...row].forEach((v, x) => {
+        if (v === "0") return;
+        const below = rows[y + 1] ? rows[y + 1][x] : "0";
+        g.fillStyle = v === "2" ? mix(color, 0.65, 255) : below === "0" ? mix(color, 0.3, 0) : color;
+        g.fillRect(x * px, y * px, px, px);
+      }));
+      return c;
+    };
+    const userImgs = (S.ornaments || []).map((u) => { const i = new Image(); i.src = u; return i; });
+    let W, H, items = [];
     const resize = () => {
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       W = cv.width = innerWidth * dpr;
       H = cv.height = innerHeight * dpr;
-      // lebih sedikit blok di HP supaya hemat baterai & tidak lag
-      blocks = Array.from({ length: Math.min(Math.round(innerWidth / 38), 14) }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        s: (8 + Math.random() * 22) * dpr,
-        v: (0.15 + Math.random() * 0.45) * dpr,
-        c: cols[(Math.random() * 3) | 0],
-        a: 0.08 + Math.random() * 0.18,
-      }));
+      const n = Math.min(Math.round(innerWidth / 38), 14);
+      const names = Object.keys(SPR);
+      items = Array.from({ length: n }, (_, i) => {
+        const base = { x: Math.random() * W, y: Math.random() * H, v: (0.15 + Math.random() * 0.4) * dpr, ph: Math.random() * 6.28, amp: (6 + Math.random() * 12) * dpr };
+        const c = cols[i % 3];
+        if (userImgs.length && i % 4 === 3) { // sisipkan gambar milik user
+          return { ...base, img: userImgs[(i >> 2) % userImgs.length], s: 40 * dpr, a: 0.85 };
+        }
+        if (i % 5 < 3) { // sprite pixel
+          const px = (3 + (i % 2)) * dpr;
+          return { ...base, spr: makeSprite(SPR[names[i % names.length]], c, Math.round(px)), s: 8 * Math.round(px), a: 0.55 };
+        }
+        const s = (8 + Math.random() * 18) * dpr; // blok polos
+        return { ...base, box: c, s, a: 0.12 + Math.random() * 0.14 };
+      });
     };
     resize();
     addEventListener("resize", resize);
-    const loop = () => {
+    ctx.imageSmoothingEnabled = false;
+    const loop = (t) => {
       ctx.clearRect(0, 0, W, H);
-      for (const b of blocks) {
+      ctx.imageSmoothingEnabled = false;
+      for (const b of items) {
         b.y -= b.v;
         if (b.y < -b.s) { b.y = H + b.s; b.x = Math.random() * W; }
+        const x = Math.round(b.x + Math.sin(t / 1400 + b.ph) * b.amp), y = Math.round(b.y);
         ctx.globalAlpha = b.a;
-        ctx.fillStyle = b.c;
-        ctx.fillRect(b.x, b.y, b.s, b.s);
-        ctx.globalAlpha = b.a * 1.8;
-        ctx.strokeStyle = b.c;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(b.x, b.y, b.s, b.s);
+        if (b.spr) ctx.drawImage(b.spr, x, y);
+        else if (b.img) { if (b.img.complete && b.img.naturalWidth) ctx.drawImage(b.img, x, y, b.s, b.s); }
+        else {
+          ctx.fillStyle = b.box; ctx.fillRect(x, y, b.s, b.s);
+          ctx.globalAlpha = b.a * 1.8; ctx.strokeStyle = b.box; ctx.lineWidth = 2; ctx.strokeRect(x, y, b.s, b.s);
+        }
       }
       requestAnimationFrame(loop);
     };
-    loop();
+    requestAnimationFrame(loop);
   }
 })();
