@@ -4,7 +4,7 @@
 window.SITE = {
   name: "Unface",
   community: "La Familia",
-  tagline: "Streamer Growtopia • Ketua komunitas Unface La Familia",
+  tagline: "Streamer Growtopia • Unface La Familia",
   about:
     "Gabung keluarga besar Unface La Familia! Nonton live, ikut giveaway, dan seru-seruan bareng sesama Growtopian.",
 
@@ -16,49 +16,37 @@ window.SITE = {
       "Siapa pun yang suka Growtopia boleh gabung, dari pemain baru sampai yang sudah lama. Mampir ke live atau masuk grup WhatsApp ya!",
     ],
     members: [
-      { name: "Arief Wicaksono", role: "Mahasiswa Universitas Brawijaya", photo: "" },
-      { name: "Andrew Jeremy Gultom", role: "Mahasiswa Universitas Brawijaya", photo: "" },
+      { name: "Arief Wicaksono", role: "Mahasiswa Universitas Brawijaya", photo: "arif.webp" },
+      { name: "Andrew Jeremy Gultom", role: "Mahasiswa Universitas Brawijaya", photo: "andrew.webp" },
     ],
   },
 
   // Foto profil (opsional). Taruh file di folder yang sama, mis: "avatar.jpg". Kosongkan = pakai inisial.
-  avatar: "",
+  avatar: "avatar.webp",
 
-  // Warna tema
-  colors: { accent: "#a855f7", accent2: "#22d3ee", accent3: "#a3e635" },
+  // Warna tema (diambil dari warna logo: pink, cyan, emas)
+  colors: { accent: "#f7afd1", accent2: "#4ee2e6", accent3: "#fcd34d" },
 
-  // Link utama. icon = nama ikon dari simple-icons (instagram, whatsapp, tiktok, youtube, discord, twitch, kick, facebook, x, telegram, link)
+  // Link utama. icon = file di folder icons/ (whatsapp, tiktok, instagram, youtube, discord)
   links: [
     {
       label: "Grup WhatsApp La Familia",
       desc: "Gabung keluarga, info giveaway & event",
-      url: "https://chat.whatsapp.com/GANTI_KODE_GRUP",
+      url: "https://chat.whatsapp.com/HUybXb7BJNtFyt6yXAFOxM",
       icon: "whatsapp",
       highlight: true,
     },
     {
       label: "TikTok LIVE",
-      desc: "Nonton live Growtopia tiap jadwal",
-      url: "https://www.tiktok.com/@GANTI_USERNAME",
+      desc: "@unfacemaingame • nonton live Growtopia",
+      url: "https://www.tiktok.com/@unfacemaingame",
       icon: "tiktok",
     },
     {
       label: "Instagram",
-      desc: "Update, momen & konten terbaru",
-      url: "https://www.instagram.com/GANTI_USERNAME",
+      desc: "@unfacegt • update & momen terbaru",
+      url: "https://www.instagram.com/unfacegt",
       icon: "instagram",
-    },
-    {
-      label: "YouTube",
-      desc: "Highlight & VOD live",
-      url: "https://www.youtube.com/@GANTI_USERNAME",
-      icon: "youtube",
-    },
-    {
-      label: "Discord",
-      desc: "Ngobrol & mabar bareng member",
-      url: "https://discord.gg/GANTI_KODE",
-      icon: "discord",
     },
   ],
 
@@ -71,7 +59,7 @@ window.SITE = {
     { day: 6, time: "19:00", duration: 5, title: "Weekend Live La Familia" },
     { day: 0, time: "19:00", duration: 4, title: "Sunday Chill Live" },
   ],
-  liveUrl: "https://www.tiktok.com/@GANTI_USERNAME/live", // tombol "Tonton" saat LIVE
+  liveUrl: "https://www.tiktok.com/@unfacemaingame/live", // tombol "Tonton" saat LIVE
 
   footer: "Dibuat dengan ♥ untuk Unface La Familia • Bukan situs resmi Growtopia",
 };

@@ -19,13 +19,14 @@
     const img = new Image();
     img.src = S.avatar;
     img.alt = S.name;
-    img.onload = () => { $("avatar").innerHTML = ""; $("avatar").appendChild(img); };
+    img.decoding = "async";
+    img.onload = () => { $("avatar").innerHTML = ""; $("avatar").appendChild(img); $("avatar").classList.add("has-img"); };
   } else {
     $("avatar").firstElementChild.textContent = S.name.slice(0, 2).toUpperCase();
   }
 
   // ---------- link ----------
-  const iconUrl = (n) => `https://cdn.jsdelivr.net/npm/simple-icons@11/icons/${n === "link" ? "linktree" : n}.svg`;
+  const iconUrl = (n) => `icons/${n}.svg`;
   $("links").innerHTML = S.links
     .map(
       (l, i) => `
@@ -133,10 +134,11 @@
     let W, H, blocks = [];
     const cols = [S.colors.accent, S.colors.accent2, S.colors.accent3];
     const resize = () => {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       W = cv.width = innerWidth * dpr;
       H = cv.height = innerHeight * dpr;
-      blocks = Array.from({ length: Math.round(innerWidth / 38) }, () => ({
+      // lebih sedikit blok di HP supaya hemat baterai & tidak lag
+      blocks = Array.from({ length: Math.min(Math.round(innerWidth / 38), 14) }, () => ({
         x: Math.random() * W,
         y: Math.random() * H,
         s: (8 + Math.random() * 22) * dpr,

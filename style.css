@@ -4,7 +4,7 @@
   --accent:#a855f7; --accent2:#22d3ee; --accent3:#a3e635;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
 body{
   min-height:100dvh; background:var(--bg); color:var(--text);
   font-family:'Space Grotesk',system-ui,sans-serif; line-height:1.5;
@@ -53,7 +53,8 @@ body{
 .watch:hover{transform:translateY(-2px)}
 
 /* LINKS */
-.links{display:grid;gap:12px;margin-bottom:28px}
+.links{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:28px}
+.link{min-width:0}
 .link{
   position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;text-decoration:none;color:var(--text);
   background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);
@@ -78,8 +79,8 @@ body{
 .bio p{color:var(--muted);font-size:14.5px;margin-bottom:10px}
 .members{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .member{text-align:center;padding:14px 8px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
-.m-av{width:60px;height:60px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;overflow:hidden;font-family:'Press Start 2P',monospace;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent))}
-.m-av img{width:100%;height:100%;object-fit:cover}
+.m-av{width:76px;height:76px;margin:0 auto 10px;border-radius:20px;display:grid;place-items:center;overflow:hidden;font-family:'Press Start 2P',monospace;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.m-av img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .member b{display:block;font-size:14px;line-height:1.3}
 .member span{display:block;margin-top:4px;font-size:11.5px;color:var(--muted)}
 
@@ -95,5 +96,42 @@ body{
 .sched .tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--accent3);color:#0b0716;margin-left:6px;letter-spacing:.06em}
 
 footer{margin-top:34px;text-align:center;color:var(--muted);font-size:12px}
+
+/* LOGO */
+.avatar.has-img{background:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent2),0 12px 40px color-mix(in srgb,var(--accent2) 45%,transparent)}
+.avatar img{display:block}
+
+/* MOBILE FIRST TWEAKS (95% pengunjung dari HP) */
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.link{min-height:68px}
+.watch{min-height:48px;line-height:24px}
+.watch[hidden]{display:none!important}
+.txt span{white-space:normal}
+.sched .d{flex:none}
+.sched .tag{display:block;width:max-content;margin:3px 0 0}
+@media (max-width:600px){
+  /* efek blur berat diganti warna solid supaya mulus di HP kentang */
+  .link,.live,.bio{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .link,.bio{background:rgba(255,255,255,.08)}
+  .live{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.05))}
+  .glow{filter:blur(70px);opacity:.22}
+  .wrap{padding-top:32px}
+  .watch{display:block;margin-top:14px;text-align:center}
+  .sched li{flex-wrap:wrap;row-gap:2px}
+}
+@media (max-width:380px){
+  .wrap{padding-inline:14px}
+  .members{grid-template-columns:1fr}
+  .countdown{font-size:13px}
+  .title{font-size:24px}
+  .txt span{white-space:normal}
+  .sched .n{flex-basis:100%;text-align:left}
+}
+/* layar sentuh: tidak ada efek hover yang "nyangkut" */
+@media (hover:none){
+  .link:hover{transform:none;box-shadow:none;background:var(--card)}
+  .link.hl:hover{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 45%,transparent),color-mix(in srgb,var(--accent2) 35%,transparent))}
+  .link:active{transform:scale(.98);border-color:var(--accent)}
+}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.link{opacity:1;transform:none}}
