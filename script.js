@@ -38,6 +38,48 @@
     )
     .join("");
 
+  // ---------- dunia saat ini ----------
+  const W = S.world || {};
+  $("worldLabel").textContent = W.label || "Dunia Saat Ini";
+  const nameEl = $("worldName");
+  nameEl.textContent = (W.name || "-").toUpperCase();
+  const fit = () => { // kecilkan huruf otomatis kalau nama dunia panjang
+    nameEl.style.fontSize = "";
+    let fs = parseFloat(getComputedStyle(nameEl).fontSize);
+    while (nameEl.scrollWidth > nameEl.clientWidth && fs > 14) { fs -= 1; nameEl.style.fontSize = fs + "px"; }
+  };
+  fit();
+  addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  const updEl = $("worldUpdated");
+  const showAgo = () => {
+    const t = Date.parse(W.updatedAt || "");
+    if (!t) { updEl.hidden = true; return; }
+    const sec = Math.max(0, Math.round((Date.now() - t) / 1000));
+    const txt = sec < 60 ? "baru saja" : sec < 3600 ? `${Math.floor(sec / 60)} menit yang lalu` : sec < 86400 ? `${Math.floor(sec / 3600)} jam yang lalu` : `${Math.floor(sec / 86400)} hari yang lalu`;
+    updEl.textContent = "Diperbarui " + txt;
+    updEl.hidden = false;
+  };
+  showAgo();
+  setInterval(showAgo, 30000);
+
+  $("copyBtn").addEventListener("click", async () => {
+    const btn = $("copyBtn"), lab = btn.querySelector("span"), txt = nameEl.textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = txt; ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e2) {}
+      ta.remove();
+    }
+    lab.textContent = "Tersalin ✓";
+    btn.classList.add("ok");
+    setTimeout(() => { lab.textContent = "Salin Nama Dunia"; btn.classList.remove("ok"); }, 1600);
+  });
+
   // ---------- bio ----------
   if (S.bio) {
     $("bioTitle").textContent = S.bio.title;
@@ -90,42 +132,21 @@
   }
 
   function tick() {
-    const nowReal = Date.now();
-    const now = nowReal + WIB;
-    const slots = slotsFor(now);
-    const live = slots.find((s) => s.start <= now && now < s.end);
-    const next = slots.find((s) => s.start > now);
-    const card = $("liveCard");
+    const now = Date.now() + WIB;
+    const live = slotsFor(now).find((x) => x.start <= now && now < x.end);
+    $("worldCard").classList.toggle("is-live", !!live);
     const watch = $("watchBtn");
-
     if (live) {
-      card.classList.add("is-live");
-      $("liveStatus").textContent = "LIVE SEKARANG";
-      $("liveTitle").textContent = live.title;
-      $("countdown").textContent = `Selesai ${endTime(live)} WIB`;
       watch.href = S.liveUrl;
+      watch.textContent = "LIVE SEKARANG • Tonton";
       watch.hidden = false;
-    } else if (next) {
-      card.classList.remove("is-live");
-      watch.hidden = true;
-      const diff = next.start - now;
-      const dd = Math.floor(diff / 86400e3);
-      const hh = Math.floor((diff % 86400e3) / 3600e3);
-      const mi = Math.floor((diff % 3600e3) / 60e3);
-      const ss = Math.floor((diff % 60e3) / 1e3);
-      const nd = new Date(next.start);
-      $("liveStatus").textContent = "LIVE BERIKUTNYA";
-      $("liveTitle").textContent = `${DAYS[nd.getUTCDay()]}, ${pad(nd.getUTCHours())}:${pad(nd.getUTCMinutes())} WIB • ${next.title}`;
-      $("countdown").textContent = `${dd ? dd + "h " : ""}${pad(hh)}:${pad(mi)}:${pad(ss)}`;
     } else {
-      $("liveStatus").textContent = "OFFLINE";
-      $("liveTitle").textContent = "Pantau terus jadwal live ya!";
-      $("countdown").textContent = "";
+      watch.hidden = true;
     }
   }
   renderList();
   tick();
-  setInterval(tick, 1000);
+  setInterval(tick, 15000);
 
   // ---------- background: blok pixel melayang ----------
   const cv = $("bg");

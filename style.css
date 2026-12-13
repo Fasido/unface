@@ -36,21 +36,21 @@ body{
 .tagline{margin-top:14px;color:var(--text);font-weight:500}
 .about{margin-top:6px;color:var(--muted);font-size:14.5px;max-width:420px;margin-inline:auto}
 
-/* LIVE CARD */
-.live{
-  position:relative;margin-bottom:20px;padding:18px;border-radius:20px;border:1px solid var(--line);
-  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.03));backdrop-filter:blur(14px);text-align:center;overflow:hidden;
-}
-.live.is-live{border-color:#ff3b6b;box-shadow:0 0 0 1px #ff3b6b55,0 10px 50px #ff3b6b33}
-.live-top{display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
-.is-live .dot{background:#ff3b6b;animation:pulse 1.2s infinite}
-.is-live .live-top{color:#ff6b8f}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #ff3b6baa}100%{box-shadow:0 0 0 12px #ff3b6b00}}
-.live-title{margin-top:8px;font-size:18px;font-weight:700}
-.countdown{margin-top:8px;font-family:'Press Start 2P',monospace;font-size:15px;color:var(--accent2);min-height:20px;letter-spacing:1px}
-.watch{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;color:#fff;background:#ff3b6b;box-shadow:0 8px 26px #ff3b6b66;transition:transform .15s}
-.watch:hover{transform:translateY(-2px)}
+/* WORLD CARD */
+.world{position:relative;margin-bottom:20px;padding:22px 16px 20px;border-radius:20px;border:1px solid var(--line);text-align:center;overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,transparent),rgba(255,255,255,.04))}
+.world.is-live{border-color:#ff3b6b;box-shadow:0 0 0 1px #ff3b6b55,0 10px 50px #ff3b6b33}
+.w-label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.w-name{display:block;overflow:hidden;margin:14px 0 6px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-weight:800;font-size:34px;line-height:1.2;letter-spacing:.04em;white-space:nowrap;
+  text-shadow:0 0 24px color-mix(in srgb,var(--accent) 60%,transparent)}
+.w-updated{font-size:13px;color:var(--muted);margin-bottom:12px}
+.w-copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:10px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--accent);font:600 14px 'Space Grotesk',sans-serif;cursor:pointer;transition:transform .15s,border-color .15s,color .15s}
+.w-copy:active{transform:scale(.97)}
+.w-copy.ok{color:var(--accent3);border-color:var(--accent3)}
+.w-live{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;min-height:40px;padding:8px 16px;border-radius:999px;background:#ff3b6b;color:#fff;font-weight:700;font-size:13px;letter-spacing:.08em;text-decoration:none;box-shadow:0 6px 22px #ff3b6b66}
+.w-live[hidden]{display:none}
+.w-live::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffffffaa}100%{box-shadow:0 0 0 10px #fff0}}
 
 /* LINKS */
 .links{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:28px}
@@ -104,25 +104,20 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:12px}
 /* MOBILE FIRST TWEAKS (95% pengunjung dari HP) */
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .link{min-height:68px}
-.watch{min-height:48px;line-height:24px}
-.watch[hidden]{display:none!important}
 .txt span{white-space:normal}
 .sched .d{flex:none}
 .sched .tag{display:block;width:max-content;margin:3px 0 0}
 @media (max-width:600px){
   /* efek blur berat diganti warna solid supaya mulus di HP kentang */
-  .link,.live,.bio{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .link,.bio{backdrop-filter:none;-webkit-backdrop-filter:none}
   .link,.bio{background:rgba(255,255,255,.08)}
-  .live{background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.05))}
   .glow{filter:blur(70px);opacity:.22}
   .wrap{padding-top:32px}
-  .watch{display:block;margin-top:14px;text-align:center}
   .sched li{flex-wrap:wrap;row-gap:2px}
 }
 @media (max-width:380px){
   .wrap{padding-inline:14px}
   .members{grid-template-columns:1fr}
-  .countdown{font-size:13px}
   .title{font-size:24px}
   .txt span{white-space:normal}
   .sched .n{flex-basis:100%;text-align:left}

@@ -8,6 +8,14 @@ window.SITE = {
   about:
     "Gabung keluarga besar Unface La Familia! Nonton live, ikut giveaway, dan seru-seruan bareng sesama Growtopian.",
 
+  // Kartu "Dunia Saat Ini". Ganti name tiap pindah dunia (edit di GitHub lalu Commit).
+  // updatedAt opsional, contoh: "2026-12-14T20:00:00+07:00". Kosongkan kalau tidak mau tampilkan "Diperbarui ...".
+  world: {
+    label: "Dunia Saat Ini",
+    name: "UNCILA",
+    updatedAt: "",
+  },
+
   // Bio streamer (bagian "Tentang"). Edit teks sesukamu.
   bio: {
     title: "Tentang Unface",
