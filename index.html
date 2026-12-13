@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Unface La Familia — Streamer Growtopia</title>
+  <meta name="description" content="Semua link Unface: grup WhatsApp La Familia, TikTok LIVE, Instagram, dan jadwal live Growtopia." />
+  <meta name="theme-color" content="#0b0716" />
+  <meta property="og:title" content="Unface La Familia" />
+  <meta property="og:description" content="Streamer Growtopia • Gabung grup WA, cek jadwal live TikTok, dan semua link di sini." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a855f7'/%3E%3Cpath d='M9 8h4v11a3 3 0 0 0 6 0V8h4v11a7 7 0 0 1-14 0z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="glow g1"></div><div class="glow g2"></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="avatar" id="avatar"><span>UF</span></div>
+      <h1 class="title"><span id="name">Unface</span></h1>
+      <p class="badge" id="community">La Familia</p>
+      <p class="tagline" id="tagline"></p>
+      <p class="about" id="about"></p>
+    </header>
+
+    <section class="live" id="liveCard" aria-live="polite">
+      <div class="live-top">
+        <span class="dot"></span>
+        <span id="liveStatus">Memuat jadwal…</span>
+      </div>
+      <div class="live-title" id="liveTitle"></div>
+      <div class="countdown" id="countdown"></div>
+      <a class="watch" id="watchBtn" href="#" target="_blank" rel="noopener" hidden>▶ Tonton Sekarang</a>
+    </section>
+
+    <nav class="links" id="links" aria-label="Link utama"></nav>
+
+    <section class="bio" id="bio">
+      <h2 id="bioTitle">Tentang</h2>
+      <div id="bioText"></div>
+      <div class="members" id="members"></div>
+    </section>
+
+    <section class="sched">
+      <h2>Jadwal Live <small>(WIB)</small></h2>
+      <ul id="schedList"></ul>
+    </section>
+
+    <footer id="footer"></footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
